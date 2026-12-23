@@ -1,0 +1,9 @@
+{"manifest_version":3,"name":"MailIntel AI","version":"0.1.0",
+"description":"Warns you in Gmail compose if you have emailed a recipient before.",
+"permissions":["identity","storage"],"host_permissions":["https://gmail.googleapis.com/*"],
+"oauth2":{"client_id":"YOUR_CLIENT_ID.apps.googleusercontent.com","scopes":["https://www.googleapis.com/auth/gmail.readonly"]},
+"background":{"service_worker":"background.js","type":"module"},
+"content_scripts":[{"matches":["https://mail.google.com/*"],"js":["content.js"],"css":["content.css"]}],
+"action":{"default_popup":"popup.html"}}
+
+

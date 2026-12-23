@@ -1,0 +1,4 @@
+.mi-box{max-height:180px;overflow:auto;font:13px/1.45 system-ui,sans-serif}
+.mi-card{margin:6px 8px;padding:8px 12px;background:#fff4d6;color:#3d2c00;border:2px solid #d99a00;border-radius:4px}
+.mi-card a,.mi-card small{display:block}.mi-card a{color:#0b4f9c;margin-top:6px}
+@media (prefers-color-scheme:dark){.mi-card{background:#33270a;color:#ffe7a8}.mi-card a{color:#9cc8ff}}
