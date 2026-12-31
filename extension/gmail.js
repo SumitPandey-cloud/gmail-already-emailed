@@ -7,7 +7,12 @@ export function normalize(raw) {
   }
   return `${local}@${domain}`;
 }
-export const addresses = h => (String(h).match(/[^\s<>,;:"'()]+@[^\s<>,;:"'()]+/g) || []).map(normalize);
+// Only real addresses count, not ones written in a display name or comment,
+// such as "ann@x.com (via Docs)" <share@docs.com>.
+export const addresses = h => String(h)
+  .replace(/"(?:\\.|[^"\\])*"/g, ' ').replace(/\([^()]*\)/g, ' ')
+  .split(/[,;]/).map(part => part.match(/<([^<>]*)>/)?.[1] ?? part)
+  .flatMap(part => part.match(/[^\s<>,;:"'()]+@[^\s<>,;:"'()]+/g) || []).map(normalize);
 export function query(raw) {
   const set = [...new Set([String(raw).trim().toLowerCase(), normalize(raw)])];
   return `in:sent {${set.flatMap(a => [`to:${a}`, `cc:${a}`, `bcc:${a}`]).join(' ')}}`;
